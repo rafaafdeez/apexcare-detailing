@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ApexCare Studio | Detailing Profesional y Protección Cerámica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Animación pulso botón WhatsApp */
+      @keyframes pulse-ring {
+        0% {
+          transform: scale(0.95);
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+        }
+        70% {
+          transform: scale(1);
+          box-shadow: 0 0 0 14px rgba(34, 197, 94, 0);
+        }
+        100% {
+          transform: scale(0.95);
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+        }
+      }
+      .whatsapp-pulse {
+        animation: pulse-ring 2.2s infinite;
+      }
+
+      /* Flotación suave para tarjetas destacadas */
+      @keyframes floatSlow {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      .animate-float {
+        animation: floatSlow 4s ease-in-out infinite;
+      }
+
+      /* Animaciones de aparición al hacer scroll (Scroll Reveal) */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .delay-100 {
+        transition-delay: 100ms;
+      }
+      .delay-200 {
+        transition-delay: 200ms;
+      }
+      .delay-300 {
+        transition-delay: 300ms;
+      }
+
+      /* Transición suave para Acordeón FAQ */
+      .faq-answer {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .faq-item.open .faq-answer {
+        grid-template-rows: 1fr;
+      }
+      .faq-inner {
+        overflow: hidden;
+        min-height: 0;
+      }
+      .faq-icon {
+        transition: transform 0.3s ease;
+      }
+      .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden"
+  >
+    <!-- Barra de progreso de scroll -->
+    <div
+      id="scroll-progress"
+      class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-600 z-50 transition-all duration-150"
+      style="width: 0%"
+    ></div>
+
+    <!-- Navegación principal dinámica -->
+    <header
+      id="navbar"
+      class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-slate-950/80 backdrop-blur-md border-b border-white/10 py-4"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between"
+      >
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div
+            class="w-9 h-9 rounded-xl bg-blue-600 group-hover:bg-blue-500 transition-colors flex items-center justify-center text-white font-black text-lg shadow-lg shadow-blue-600/30"
+          >
+            A
+          </div>
+          <span class="text-xl font-extrabold tracking-tight text-white">
+            Apex<span class="text-blue-400">Care</span>
+            <span class="text-xs font-medium text-slate-400 hidden sm:inline"
+              >Studio</span
+            >
+          </span>
+        </a>
+
+        <!-- Enlaces escritorio -->
+        <nav
+          class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300"
+        >
+          <a href="#servicios" class="hover:text-white transition-colors"
+            >Servicios y Tarifas</a
+          >
+          <a href="#proceso" class="hover:text-white transition-colors"
+            >Cómo Trabajamos</a
+          >
+          <a href="#resenas" class="hover:text-white transition-colors"
+            >Opiniones (4.9★)</a
+          >
+          <a href="#faq" class="hover:text-white transition-colors">Dudas</a>
+        </nav>
+
+        <!-- Botón CTA -->
+        <div class="flex items-center gap-3">
+          <button
+            onclick="openBookingModal('Consulta General')"
+            class="bg-blue-600 hover:bg-blue-500 active:scale-95 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg shadow-blue-600/25 cursor-pointer"
+          >
+            Pedir Cita
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      class="relative bg-slate-950 text-white pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden"
+    >
+      <!-- Resplandor decorativo de fondo -->
+      <div
+        class="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"
+      ></div>
+      <div
+        class="absolute bottom-0 -left-24 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"
+      ></div>
+
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center relative z-10"
+      >
+        <div class="space-y-6">
+          <div
+            class="reveal active inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-semibold uppercase tracking-wider"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"
+            ></span>
+            Taller Especializado en Estética del Automóvil
+          </div>
+
+          <h1
+            class="reveal active delay-100 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]"
+          >
+            Devolvemos a tu coche el brillo de
+            <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300"
+              >primer día.</span
+            >
+          </h1>
+
+          <p
+            class="reveal active delay-200 text-slate-300 text-lg max-w-xl leading-relaxed"
+          >
+            Limpieza integral de tapicerías, corrección de pintura y
+            tratamientos cerámicos de larga duración con garantía escrita.
+          </p>
+
+          <div class="reveal active delay-300 flex flex-wrap gap-4 pt-2">
+            <button
+              onclick="openBookingModal('Presupuesto Personalizado')"
+              class="bg-blue-600 hover:bg-blue-500 hover:-translate-y-0.5 active:translate-y-0 text-white font-bold px-7 py-4 rounded-xl shadow-xl shadow-blue-600/30 transition-all text-sm sm:text-base cursor-pointer"
+            >
+              Reservar Cita Ahora
+            </button>
+            <a
+              href="#servicios"
+              class="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold px-6 py-4 rounded-xl transition-all text-sm sm:text-base"
+            >
+              Ver Tarifas
+            </a>
+          </div>
+
+          <div
+            class="reveal active delay-300 pt-4 flex flex-wrap items-center gap-6 text-xs text-slate-400 font-medium"
+          >
+            <span class="flex items-center gap-1.5"
+              >✅ Entrega en el mismo día</span
+            >
+            <span class="flex items-center gap-1.5"
+              >✅ Productos pH Neutro Certificados</span
+            >
+          </div>
+        </div>
+
+        <!-- Imagen destacada con tarjeta flotante -->
+        <div class="reveal active delay-200 relative">
+          <div
+            class="rounded-2xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-900 group"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1000&q=80"
+              alt="Pulido y detailing profesional de coche"
+              class="w-full h-[350px] sm:h-[430px] object-cover group-hover:scale-105 transition-transform duration-700"
+              onerror="
+                this.onerror = null;
+                this.src =
+                  'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect fill=%22%230f172a%22 width=%22800%22 height=%22500%22/><text fill=%22%2360a5fa%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22bold%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22>ApexCare Detailing Studio</text></svg>';
+              "
+            />
+          </div>
+
+          <!-- Tarjeta flotante animada -->
+          <div
+            class="animate-float hidden sm:flex items-center gap-3.5 bg-white text-slate-900 p-4 rounded-2xl shadow-2xl absolute -bottom-6 -left-6 border border-slate-100"
+          >
+            <div
+              class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-black text-xl"
+            >
+              4.9★
+            </div>
+            <div>
+              <p class="text-sm font-extrabold">Valoración en Google</p>
+              <p class="text-xs text-slate-500">
+                +320 clientes reales verificados
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de Métricas Animadas -->
+    <section
+      id="stats-section"
+      class="bg-white border-b border-slate-200 py-10"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
+      >
+        <div class="reveal">
+          <p class="text-3xl sm:text-4xl font-black text-slate-900">
+            <span class="counter" data-target="1450">0</span>+
+          </p>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+            Vehículos Tratados
+          </p>
+        </div>
+        <div class="reveal delay-100">
+          <p class="text-3xl sm:text-4xl font-black text-blue-600">
+            <span class="counter" data-target="5">0</span> Años
+          </p>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+            Garantía Cerámica
+          </p>
+        </div>
+        <div class="reveal delay-200">
+          <p class="text-3xl sm:text-4xl font-black text-slate-900">
+            <span class="counter" data-target="100">0</span>%
+          </p>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+            Trabajo Artesanal
+          </p>
+        </div>
+        <div class="reveal delay-300">
+          <p class="text-3xl sm:text-4xl font-black text-emerald-600">
+            <span class="counter" data-target="24">0</span>h
+          </p>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+            Respuesta Presupuesto
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios y Tarifas -->
+    <section
+      id="servicios"
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24"
+    >
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider"
+          >Tarifas Transparentes</span
+        >
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+          Nuestros Tratamientos
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3">
+          Elige el nivel de acabado que necesita tu vehículo. Sin sorpresas ni
+          costes ocultos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Servicio 1 -->
+        <article
+          class="reveal group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col"
+        >
+          <div class="h-52 overflow-hidden relative bg-slate-100">
+            <img
+              src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=800&q=80"
+              alt="Limpieza interior integral"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              onerror="
+                this.onerror = null;
+                this.src =
+                  'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23e2e8f0%22 width=%22600%22 height=%22400%22/><text fill=%22%23334155%22 font-family=%22sans-serif%22 font-size=%2222%22 font-weight=%22bold%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22>Limpieza Interior</text></svg>';
+              "
+            />
+            <span
+              class="absolute top-3 left-3 bg-slate-900/90 text-white text-xs font-bold px-3 py-1 rounded-full"
+              >Más Solicitado</span
+            >
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="text-xl font-extrabold text-slate-900">
+                  Limpieza Interior Integral
+                </h3>
+                <span
+                  class="text-2xl font-black text-blue-600 whitespace-nowrap shrink-0"
+                  >89 €</span
+                >
+              </div>
+              <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                Desinfección profunda con vapor, limpieza de tapicería o
+                hidratación de cuero, techo, plásticos y ozono antiolores.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600 font-medium">
+                <li>✓ Aspirado técnico y extracción de manchas</li>
+                <li>✓ Acondicionado mate sin brillos grasos</li>
+                <li>✓ Tiempo estimado: 4 horas</li>
+              </ul>
+            </div>
+            <button
+              onclick="openBookingModal('Limpieza Interior Integral (89 €)')"
+              class="mt-6 w-full bg-slate-900 hover:bg-blue-600 text-white font-bold py-3 rounded-xl transition-colors cursor-pointer text-sm"
+            >
+              Reservar este servicio
+            </button>
+          </div>
+        </article>
+
+        <!-- Servicio 2 (Destacado) -->
+        <article
+          class="reveal delay-100 group bg-slate-900 text-white rounded-2xl border-2 border-blue-500 overflow-hidden shadow-xl hover:shadow-blue-500/20 hover:-translate-y-2 transition-all duration-300 flex flex-col relative"
+        >
+          <div class="h-52 overflow-hidden relative bg-slate-800">
+            <img
+              src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80"
+              alt="Pulido y Coating Cerámico"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              onerror="
+                this.onerror = null;
+                this.src =
+                  'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%231e293b%22 width=%22600%22 height=%22400%22/><text fill=%22%2360a5fa%22 font-family=%22sans-serif%22 font-size=%2222%22 font-weight=%22bold%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22>Pulido + Cerámico</text></svg>';
+              "
+            />
+            <span
+              class="absolute top-3 left-3 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full"
+              >Acabado Showroom</span
+            >
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="text-xl font-extrabold">
+                  Pulido + Coating Cerámico
+                </h3>
+                <span
+                  class="text-2xl font-black text-blue-400 whitespace-nowrap shrink-0"
+                  >249 €</span
+                >
+              </div>
+              <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+                Eliminación de micro-arañazos (swirls) de túneles de lavado y
+                sellado cerámico 9H de extrema repelencia al agua.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs text-slate-300 font-medium">
+                <li>✓ Descontaminado férrico y clay bar</li>
+                <li>✓ Pulido en 2 pasos + protección 3 años</li>
+                <li>✓ Incluye tratamiento hidrofóbico en luna</li>
+              </ul>
+            </div>
+            <button
+              onclick="openBookingModal('Pulido + Coating Cerámico (249 €)')"
+              class="mt-6 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition-colors cursor-pointer text-sm shadow-lg shadow-blue-600/30"
+            >
+              Reservar este servicio
+            </button>
+          </div>
+        </article>
+
+        <!-- Servicio 3 -->
+        <article
+          class="reveal delay-200 group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col"
+        >
+          <div class="h-52 overflow-hidden relative bg-slate-100">
+            <img
+              src="https://images.unsplash.com/photo-1552930294-6b595f4c2974?auto=format&fit=crop&w=800&q=80"
+              alt="Restauración de faros y motor"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              onerror="
+                this.onerror = null;
+                this.src =
+                  'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect fill=%22%23e2e8f0%22 width=%22600%22 height=%22400%22/><text fill=%22%23334155%22 font-family=%22sans-serif%22 font-size=%2222%22 font-weight=%22bold%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22>Pulido de Faros</text></svg>';
+              "
+            />
+            <span
+              class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full"
+              >Pasa la ITV</span
+            >
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="text-xl font-extrabold text-slate-900">
+                  Pulido Faros + Motor
+                </h3>
+                <span
+                  class="text-2xl font-black text-blue-600 whitespace-nowrap shrink-0"
+                  >55 €</span
+                >
+              </div>
+              <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                Recupera la transparencia total de tus ópticas amarillentas con
+                barniz UV protector y limpieza segura del vano motor.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600 font-medium">
+                <li>✓ Lijado al agua en 4 granos + polímero</li>
+                <li>✓ Limpieza en seco de plásticos de motor</li>
+                <li>✓ Listo en solo 90 minutos</li>
+              </ul>
+            </div>
+            <button
+              onclick="openBookingModal('Pulido de Faros + Motor (55 €)')"
+              class="mt-6 w-full bg-slate-900 hover:bg-blue-600 text-white font-bold py-3 rounded-xl transition-colors cursor-pointer text-sm"
+            >
+              Reservar este servicio
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cómo Trabajamos (3 Pasos) -->
+    <section id="proceso" class="bg-white border-y border-slate-200 py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-blue-600 font-bold text-xs uppercase tracking-wider"
+            >Sin Esperas</span
+          >
+          <h2 class="text-3xl font-extrabold text-slate-900 mt-1">
+            Así de fácil es dejar tu coche nuevo
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div
+            class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-colors"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center mb-4"
+            >
+              1
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">
+              Pide cita en 30 segundos
+            </h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Elige el tratamiento y escríbenos por WhatsApp con el modelo de tu
+              coche y el día que mejor te venga.
+            </p>
+          </div>
+
+          <div
+            class="reveal delay-100 p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-colors"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center mb-4"
+            >
+              2
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">
+              Diagnóstico al llegar
+            </h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Revisamos el estado de la pintura y tapicería contigo antes de
+              empezar para confirmar el acabado exacto.
+            </p>
+          </div>
+
+          <div
+            class="reveal delay-200 p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-colors"
+          >
+            <div
+              class="w-11 h-11 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center mb-4"
+            >
+              3
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">
+              Recogida y Garantía
+            </h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Te avisamos por WhatsApp en cuanto esté terminado y te damos
+              consejos sencillos para mantener el brillo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section id="resenas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider"
+          >Reseñas Reales</span
+        >
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">
+          Clientes que ya estrenan coche
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div
+          class="reveal bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow"
+        >
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            "Llevé mi coche con los asientos llenos de manchas y olor a tabaco.
+            Lo dejaron impecable y con olor a nuevo en una mañana."
+          </p>
+          <p
+            class="text-xs font-bold text-slate-900 mt-4 pt-3 border-t border-slate-100"
+          >
+            Javier M. · Volkswagen Golf
+          </p>
+        </div>
+
+        <div
+          class="reveal delay-100 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow"
+        >
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            "El pulido en dos pasos quitó todos los arañazos del lavadero
+            automático. El negro vuelve a parecer un espejo."
+          </p>
+          <p
+            class="text-xs font-bold text-slate-900 mt-4 pt-3 border-t border-slate-100"
+          >
+            Carlos R. · BMW Serie 1
+          </p>
+        </div>
+
+        <div
+          class="reveal delay-200 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow"
+        >
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            "Fui porque me tiraron en la ITV por los faros opacos. En una hora
+            estaban transparentes como recién comprados."
+          </p>
+          <p
+            class="text-xs font-bold text-slate-900 mt-4 pt-3 border-t border-slate-100"
+          >
+            Ana L. · Seat León
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Acordeón Animado -->
+    <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+      <div class="text-center mb-10 reveal">
+        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider"
+          >Resolvemos tus dudas</span
+        >
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">
+          Preguntas Frecuentes
+        </h2>
+      </div>
+
+      <div class="space-y-3 reveal">
+        <div
+          class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden"
+        >
+          <button
+            type="button"
+            aria-expanded="false"
+            onclick="toggleFaq(this)"
+            class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer"
+          >
+            <span>¿Cuánto tiempo tarda una limpieza interior integral?</span>
+            <span class="faq-icon text-blue-600 text-xl font-bold select-none"
+              >+</span
+            >
+          </button>
+          <div class="faq-answer">
+            <div class="faq-inner">
+              <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Entre 3 y 4 horas dependiendo del tamaño del vehículo.
+                Utilizamos turbinas de secado rápido para que te lleves los
+                asientos prácticamente secos en el mismo día.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden"
+        >
+          <button
+            type="button"
+            aria-expanded="false"
+            onclick="toggleFaq(this)"
+            class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer"
+          >
+            <span>¿El pulido desgasta la laca original del coche?</span>
+            <span class="faq-icon text-blue-600 text-xl font-bold select-none"
+              >+</span
+            >
+          </button>
+          <div class="faq-answer">
+            <div class="faq-inner">
+              <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                No. Medimos el espesor del barniz con micrómetro antes de tocar
+                la pintura y trabajamos solo sobre las primeras micras
+                superficiales para eliminar los micro-arañazos de forma
+                totalmente segura.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden"
+        >
+          <button
+            type="button"
+            aria-expanded="false"
+            onclick="toggleFaq(this)"
+            class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer"
+          >
+            <span>¿Necesito pedir cita previa?</span>
+            <span class="faq-icon text-blue-600 text-xl font-bold select-none"
+              >+</span
+            >
+          </button>
+          <div class="faq-answer">
+            <div class="faq-inner">
+              <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Sí, trabajamos bajo cita previa para dedicar el 100 % del tiempo
+                a tu vehículo sin prisas. Puedes reservar hueco directo por
+                WhatsApp en menos de un minuto.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ubicación y Footer -->
+    <footer
+      class="bg-slate-950 text-slate-300 pt-16 pb-10 border-t border-slate-800"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center pb-12 border-b border-slate-800"
+      >
+        <div class="space-y-4">
+          <h3 class="text-2xl font-extrabold text-white">
+            ¿Listo para estrenar coche?
+          </h3>
+          <p class="text-sm text-slate-400 max-w-md">
+            Polígono Industrial Mirador, Nave 14 · Huelva. Horario de Lunes a
+            Viernes de 09:00 a 19:00h y Sábados bajo cita.
+          </p>
+          <button
+            onclick="openBookingModal('Cita en Taller')"
+            class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3 rounded-xl text-sm transition cursor-pointer"
+          >
+            Reservar Hueco por WhatsApp
+          </button>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-slate-800 h-52">
+          <iframe
+            title="Mapa ubicación taller"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-6.9600%2C37.2500%2C-6.9200%2C37.2750&layer=mapnik"
+            class="w-full h-full border-0"
+            loading="lazy"
+          >
+          </iframe>
+        </div>
+      </div>
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4"
+      >
+        <p>© 2026 ApexCare Detailing Studio. Todos los derechos reservados.</p>
+        <p>Aviso Legal · Política de Privacidad</p>
+      </div>
+    </footer>
+
+    <!-- Modal Interactivo de Reserva con Transición -->
+    <div
+      id="booking-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs opacity-0 transition-opacity duration-300"
+    >
+      <div
+        id="booking-card"
+        class="bg-white w-full max-w-md rounded-2xl p-6 sm:p-8 shadow-2xl transform scale-95 transition-transform duration-300 relative"
+      >
+        <button
+          onclick="closeBookingModal()"
+          class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider"
+          >Reserva Rápida</span
+        >
+        <h3 class="text-2xl font-extrabold text-slate-900 mt-1">
+          Pedir Cita por WhatsApp
+        </h3>
+        <p class="text-xs text-slate-500 mt-1">
+          Rellena estos dos datos y se abrirá el chat con tu mensaje listo.
+        </p>
+
+        <form onsubmit="sendWhatsAppBooking(event)" class="mt-5 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1"
+              >Servicio seleccionado</label
+            >
+            <input
+              id="modal-service"
+              type="text"
+              readonly
+              class="w-full px-4 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-bold text-sm"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1"
+              >Marca y modelo de tu coche</label
+            >
+            <input
+              id="modal-car"
+              type="text"
+              required
+              placeholder="Ej: Volkswagen Jetta / Seat León"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1"
+              >¿Qué día te viene mejor?</label
+            >
+            <input
+              id="modal-day"
+              type="text"
+              required
+              placeholder="Ej: Este viernes por la mañana"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl shadow-lg transition cursor-pointer"
+          >
+            Enviar por WhatsApp →
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Botón Flotante WhatsApp -->
+    <button
+      onclick="openBookingModal('Consulta Rápida')"
+      aria-label="WhatsApp"
+      class="whatsapp-pulse fixed bottom-6 right-6 z-40 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-xl transition cursor-pointer"
+    >
+      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+        <path
+          d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"
+        />
+      </svg>
+    </button>
+
+    <script>
+      // 1. Barra de progreso y efecto Navbar al hacer scroll
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        document.getElementById("scroll-progress").style.width = progress + "%";
+
+        const navbar = document.getElementById("navbar");
+        if (scrollTop > 40) {
+          navbar.classList.add("py-2.5", "shadow-xl", "bg-slate-950/95");
+          navbar.classList.remove("py-4", "bg-slate-950/80");
+        } else {
+          navbar.classList.add("py-4", "bg-slate-950/80");
+          navbar.classList.remove("py-2.5", "shadow-xl", "bg-slate-950/95");
+        }
+      });
+
+      // 2. Scroll Reveal (IntersectionObserver)
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => revealObserver.observe(el));
+
+      // 3. Contadores numéricos animados
+      let countersStarted = false;
+      const statsObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting && !countersStarted) {
+            countersStarted = true;
+            document.querySelectorAll(".counter").forEach((counter) => {
+              const target = +counter.dataset.target;
+              const duration = 1600;
+              const stepTime = 20;
+              const steps = duration / stepTime;
+              const increment = target / steps;
+              let current = 0;
+
+              const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                  counter.textContent = target.toLocaleString("es-ES");
+                  clearInterval(timer);
+                } else {
+                  counter.textContent =
+                    Math.floor(current).toLocaleString("es-ES");
+                }
+              }, stepTime);
+            });
+          }
+        },
+        { threshold: 0.4 },
+      );
+
+      statsObserver.observe(document.getElementById("stats-section"));
+
+      // 4. Acordeón FAQ animado
+      function toggleFaq(btn) {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains("open");
+
+        document.querySelectorAll(".faq-item").forEach((el) => {
+          el.classList.remove("open");
+          const button = el.querySelector("button");
+          if (button) button.setAttribute("aria-expanded", "false");
+        });
+
+        if (!isOpen) {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      }
+
+      // 5. Modal de Reserva con transiciones
+      function openBookingModal(serviceName) {
+        const modal = document.getElementById("booking-modal");
+        const card = document.getElementById("booking-card");
+        document.getElementById("modal-service").value = serviceName;
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        setTimeout(() => {
+          modal.classList.remove("opacity-0");
+          card.classList.remove("scale-95");
+          card.classList.add("scale-100");
+        }, 10);
+      }
+
+      function closeBookingModal() {
+        const modal = document.getElementById("booking-modal");
+        const card = document.getElementById("booking-card");
+        modal.classList.add("opacity-0");
+        card.classList.remove("scale-100");
+        card.classList.add("scale-95");
+        setTimeout(() => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }, 300);
+      }
+
+      function sendWhatsAppBooking(e) {
+        e.preventDefault();
+        const service = document.getElementById("modal-service").value;
+        const car = document.getElementById("modal-car").value;
+        const day = document.getElementById("modal-day").value;
+        const msg = `Hola, me gustaría pedir cita:%0A• *Servicio:* ${service}%0A• *Vehículo:* ${car}%0A• *Preferencia:* ${day}`;
+        window.open(`https://wa.me/34600000000?text=${msg}`, "_blank");
+        closeBookingModal();
+      }
+    </script>
+  </body>
+</html>
